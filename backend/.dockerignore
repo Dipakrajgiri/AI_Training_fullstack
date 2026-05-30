@@ -1,0 +1,25 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# VCS/editor noise
+.git/
+.gitignore
+.vscode/
+
+# Reports and local files
+reports/
+*.log

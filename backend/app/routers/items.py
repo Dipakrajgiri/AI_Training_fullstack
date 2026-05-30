@@ -62,6 +62,18 @@ def update_item(
     item = crud.get_item(db, item_id, current_user.id)
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
+
+    if not (
+        db.query(models.Category)
+        .join(models.Inventory, models.Category.inventory_id == models.Inventory.id)
+        .filter(
+            models.Category.id == data.category_id,
+            models.Inventory.owner_id == current_user.id,
+        )
+        .first()
+    ):
+        raise HTTPException(status_code=404, detail="Category not found")
+
     return crud.update_item(db, item, data)
 
 
